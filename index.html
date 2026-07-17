@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="referrer" content="no-referrer">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>左奇函应援站 · 深海星光</title>
+    <style>
+        :root {
+            --primary: #0d47a1;
+            --accent: #42a5f5;
+            --card-bg: rgba(255,255,255,0.92);
+            --shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body {
+            font-family: 'Microsoft YaHei','PingFang SC',Arial,sans-serif;
+            color: #333;
+            line-height: 1.7;
+            min-height: 100vh;
+            position: relative;
+            background: url('images/bg.jpg') no-repeat center center fixed;
+            background-size: cover;
+        }
+        body::before {
+            content: '';
+            position: fixed; top:0; left:0; width:100%; height:100%;
+            background: rgba(13,71,161,0.72);
+            z-index: -1;
+        }
+        .page { display: none; animation: fadeIn 0.4s ease; }
+        .page.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .back-home {
+            display: inline-block; margin: 20px 40px; padding: 8px 20px;
+            background: var(--primary); color: white; text-decoration: none;
+            border-radius: 20px; font-size: 14px; cursor: pointer; transition: 0.3s;
+            position: relative; z-index: 10;
+        }
+        .back-home:hover { background: var(--accent); }
+        section {
+            max-width: 1100px; margin: 25px auto; background: var(--card-bg);
+            border-radius: 24px; padding: 45px 40px; box-shadow: var(--shadow);
+            backdrop-filter: blur(5px);
+        }
+        .hero-section {
+            background: none; box-shadow: none; text-align: center; padding: 80px 20px 50px;
+            color: white; backdrop-filter: none;
+        }
+        .hero-section h1 { font-size: 4.2em; letter-spacing: 10px; text-shadow: 0 0 25px rgba(66,165,245,0.9); }
+        .slogan { font-size: 1.5em; color: #bbdefb; margin: 15px 0 30px; }
+        .nav-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; max-width: 1000px; margin: 0 auto; }
+        .nav-card {
+            background: var(--card-bg); border-radius: 20px; padding: 30px 20px;
+            text-align: center; box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+            cursor: pointer; transition: all 0.3s; backdrop-filter: blur(4px);
+            border: 2px solid transparent;
+        }
+        .nav-card:hover { transform: translateY(-6px); box-shadow: 0 12px 35px rgba(0,0,0,0.25); border-color: var(--accent); }
+        .nav-card .icon { font-size: 42px; margin-bottom: 12px; }
+        .nav-card h3 { font-size: 20px; color: var(--primary); margin-bottom: 8px; }
+        .nav-card p { font-size: 14px; color: #666; }
+
+        h2 { text-align: center; font-size: 28px; margin-bottom: 35px; color: var(--primary); position: relative; }
+        h2::after { content: ''; display: block; width: 60px; height: 4px; background: var(--accent); margin: 10px auto 0; border-radius: 2px; }
+        .profile-box { display: flex; gap: 30px; flex-wrap: wrap; }
+        .profile-img { flex: 0 0 240px; }
+        .profile-img img { width: 100%; border-radius: 20px; border: 3px solid var(--accent); }
+        .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .info-grid div { padding: 8px 0; border-bottom: 1px dashed #ccc; }
+        .tag-cloud { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px; }
+        .tag { background: var(--primary); color: white; padding: 5px 16px; border-radius: 20px; font-size: 14px; font-weight: bold; }
+
+        .timeline { position: relative; padding-left: 50px; max-width: 700px; margin: 0 auto; }
+        .timeline::before { content: ''; position: absolute; left: 20px; top:0; bottom:0; width: 4px; background: var(--accent); }
+        .timeline-item { margin-bottom: 30px; position: relative; }
+        .timeline-item::before { content: ''; position: absolute; left: -38px; top: 5px; width: 16px; height: 16px; background: white; border: 4px solid var(--accent); border-radius: 50%; }
+        .timeline-date { font-weight: bold; font-size: 20px; color: var(--primary); }
+        .timeline-content { background: #f4f8ff; padding: 12px 20px; border-radius: 12px; }
+
+        .video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; }
+        .stage-card { background: white; border-radius: 16px; padding: 20px 15px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.08); transition: 0.2s; }
+        .stage-card:hover { transform: translateY(-3px); }
+        .stage-card .tag { display: inline-block; margin-bottom: 10px; background: var(--accent); color: white; padding: 2px 10px; border-radius: 12px; font-size: 12px; }
+        .stage-card h3 { font-size: 16px; color: var(--primary); }
+        .stage-btn { display: block; margin-top: 10px; padding: 8px 0; background: var(--accent); color: white; border-radius: 20px; text-decoration: none; font-weight: bold; transition: 0.3s; }
+        .stage-btn:hover { background: var(--primary); }
+
+        .dynamic-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+        .dynamic-card { background: #f0f4ff; border-radius: 16px; padding: 25px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); border-top: 5px solid var(--accent); }
+        .dynamic-card h3 { color: var(--primary); margin-bottom: 15px; }
+        .dynamic-card ul { list-style: none; }
+        .dynamic-card li { padding: 8px 0; border-bottom: 1px dashed #ccd; font-size: 14px; color: #444; }
+        .vip-link-btn {
+            display: inline-block; margin-top: 15px; padding: 6px 20px;
+            background: var(--accent); color: white; border-radius: 20px;
+            text-decoration: none; font-weight: bold; transition: 0.3s;
+        }
+        .vip-link-btn:hover { background: var(--primary); }
+
+        .checkin-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 15px; }
+        .checkin-item { background: white; border-radius: 16px; padding: 20px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.05); transition: 0.2s; }
+        .checkin-item:hover { transform: translateY(-3px); }
+        .checkin-item .icon { font-size: 32px; margin-bottom: 8px; }
+        .checkin-item .name { font-weight: bold; color: var(--primary); margin-bottom: 12px; }
+        .checkin-item button { background: var(--accent); color: white; border: none; padding: 8px 18px; border-radius: 20px; cursor: pointer; }
+
+        #msgInput { width:100%; height:80px; padding:15px; border:2px solid #90caf9; border-radius:12px; margin-bottom:15px; }
+        .submit-btn { background: var(--primary); color: white; border: none; padding: 12px 30px; border-radius: 30px; font-size: 16px; cursor: pointer; }
+        #msgList p { background: #e3f2fd; padding:10px 20px; border-radius: 20px; margin:8px 0; }
+
+        footer { background: rgba(10,25,47,0.9); color: #90a4ae; text-align: center; padding: 25px; margin-top: 40px; }
+        a.link { color: var(--primary); text-decoration: underline; }
+        img { background: #e0e0e0; }
+    </style>
+</head>
+<body>
+
+<!-- 首页（7个板块入口卡片） -->
+<div id="page-home" class="page active">
+    <section class="hero-section">
+        <h1>左奇函</h1>
+        <p class="slogan">✨ 深海里的星光，我们的少年 ✨</p>
+        <img src="images/hero.jpg" alt="左奇函" style="max-width:55%; border-radius:20px;" onerror="this.style.display='none'">
+    </section>
+    <section style="background: none; box-shadow: none; backdrop-filter: none; padding-top: 10px;">
+        <h2 style="color: white; margin-bottom: 30px;">📌 探索应援站</h2>
+        <div class="nav-cards">
+            <div class="nav-card" onclick="switchPage('profile')">
+                <div class="icon">📋</div><h3>个人档案</h3><p>了解左奇函的基本资料与标签</p>
+            </div>
+            <div class="nav-card" onclick="switchPage('timeline')">
+                <div class="icon">⏳</div><h3>成长时间</h3><p>从童星到练习生的成长足迹</p>
+            </div>
+            <div class="nav-card" onclick="switchPage('stage')">
+                <div class="icon">🎤</div><h3>舞台考古</h3><p>33个经典舞台一键直达</p>
+            </div>
+            <div class="nav-card" onclick="switchPage('material')">
+                <div class="icon">🎬</div><h3>物料考古</h3><p>影视、综艺、粉丝考古汇总</p>
+            </div>
+            <div class="nav-card" onclick="switchPage('dynamics')">
+                <div class="icon">📡</div><h3>动态追踪</h3><p>微博、高会、泡泡实时关注</p>
+            </div>
+            <div class="nav-card" onclick="switchPage('data')">
+                <div class="icon">📊</div><h3>数据中心</h3><p>每日签到送花，为奇函助力</p>
+            </div>
+            <div class="nav-card" onclick="switchPage('message')">
+                <div class="icon">💬</div><h3>留言板</h3><p>写下想对奇函说的话</p>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- 个人档案 -->
+<div id="page-profile" class="page">
+    <a class="back-home" onclick="switchPage('home')">← 返回首页</a>
+    <section>
+        <h2>个人档案</h2>
+        <div class="profile-box">
+            <div class="profile-img">
+                <img src="https://zhao-moyan.github.io/zuoqihan/images/hero.jpg" alt="左奇函" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22240%22 height=%22320%22%3E%3Crect width=%22100%25%22 height=%22100%25%22 fill=%22%23ccc%22/%3E%3C/svg%3E'">
+            </div>
+            <div style="flex:1;">
+                <div class="info-grid">
+                    <div><strong>姓名</strong><span>左奇函</span></div><div><strong>昵称</strong><span>奇奇、扁扁、左千、小刺猬</span></div>
+                    <div><strong>英文名</strong><span>Aiden / Kiyo（奇佑）</span></div>
+                    <div><strong>团队定位</strong><span>TF家族四代练习生 | Rap担/架子鼓/甜酷</span></div>
+                    <div><strong>出生日期</strong><span>2010年3月19日</span></div>
+                    <div><strong>出生地</strong><span>湖南衡阳</span></div>
+                    <div><strong>身高</strong><span>约175cm+（成长中）</span></div>
+                    <div><strong>星座</strong><span>双鱼座</span></div>
+                    <div><strong>MBTI</strong><span>ENTJ</span></div>
+                    <div><strong>粉丝名</strong><span>小刺猬</span></div>
+                    <div><strong>应援色</strong><span>深海霁蓝</span></div>
+                    <div><strong>在读院校</strong><span>重庆文德中学船山实验学校</span></div>
+                    <div><strong>喜好</strong><span>蓝色、羽毛球、滑雪/跳伞/潜水/冲浪、拼乐高、打游戏、养宠物</span></div>
+                </div>
+                <div class="tag-cloud">
+                    <span class="tag">四代第一Rap担</span><span class="tag">炫技级架子鼓手</span><span class="tag">深海霁蓝</span>
+                    <span class="tag">游戏王</span><span class="tag">乐高迷</span><span class="tag">多啦A梦爱好者</span><span class="tag">ENTJ双鱼反差萌</span>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- 成长时间线 -->
+<div id="page-timeline" class="page">
+    <a class="back-home" onclick="switchPage('home')">← 返回首页</a>
+    <section>
+        <h2>成长 · 时间线</h2>
+        <div class="timeline">
+            <div class="timeline-item"><div class="timeline-date">2021年</div><div class="timeline-content">参演都市剧《爱很美味》《完美的他》童星出道。</div></div>
+            <div class="timeline-item"><div class="timeline-date">2022年</div><div class="timeline-content">加入TF家族四代，参演《亲爱的小孩》。</div></div>
+            <div class="timeline-item"><div class="timeline-date">2023年</div><div class="timeline-content">团综《恐怖鬼校历险记》《关于你我所知道的一切》；《TF少年梦工厂-立夏》等。</div></div>
+            <div class="timeline-item"><div class="timeline-date">2024年</div><div class="timeline-content">“盛放”音乐会、川渝春晚、《肆意生长》见面会，确立Rap担。</div></div>
+            <div class="timeline-item"><div class="timeline-date">2025年</div><div class="timeline-content">新年音乐会、《一颗好星星》纪录片、《肆意少年》见面会。</div></div>
+            <div class="timeline-item"><div class="timeline-date">2026年</div><div class="timeline-content">《宇宙闪烁请注意》综艺、《我们的少年时代2》开机、个人单曲《全世界陪我出发》。</div></div>
+        </div>
+    </section>
+</div>
+
+<!-- 舞台考古（33个完整卡片） -->
+<div id="page-stage" class="page">
+    <a class="back-home" onclick="switchPage('home')">← 返回首页</a>
+    <section>
+        <h2>舞台考古</h2>
+        <div class="video-grid">
+            <div class="stage-card"><span class="tag">2023 · 多巴胺快乐图鉴</span><h3>《解脱》</h3><a href="https://www.bilibili.com/video/BV1TV411V7WX" target="_blank" rel="noopener noreferrer" class="stage-btn">▶ 观看直拍</a></div>
+            <div class="stage-card"><span class="tag">2024 · 盛放</span><h3>《快乐崇拜》</h3><a href="https://www.bilibili.com/video/BV1pH4y1h7zy" target="_blank" rel="noopener noreferrer" class="stage-btn">▶ 观看直拍</a></div>
+            <div class="stage-card"><span class="tag">2024 · 盛放</span><h3>《Natural》</h3><a href="https://www.bilibili.com/video/BV11K421176n" target="_blank" rel="noopener noreferrer" class="stage-btn">▶ 观看直拍</a></div>
+            <div class="stage-card"><span class="tag">2024 · 川渝春晚</span><h3>《快乐环岛》</h3><a href="https://www.bilibili.com/video/BV11v421k7wa" target="_blank" rel="noopener noreferrer" class="stage-btn">▶ 观看直拍</a></div>
+            <div class="stage-card"><span class="tag">2024 · 肆意生长</span><h3>《只对你有感觉》</h3><a href="https://www.bilibili.com/video/BV1BM4m117Gt" target="_blank" rel="noopener noreferrer" class="stage-btn">▶ 观看直拍</a></div>
+            <div class="stage-card"><span class="tag">2024 · 肆意生长</span><h3>《对面的女孩看过来》</h3><a href="https://www.bilibili.com/video/BV1wf421i7vv" target="_blank" rel="noopener noreferrer" class="stage-btn">▶ 观看直拍</a></div>
+            <div class="stage-card"><span class="tag">2024 · 肆意生长</span><h3>《一眼万年》</h3><a href="https://www.bilibili.com/video/BV11S421X7Ku" target="_blank" rel="noopener noreferrer" class="stage-btn">▶ 观看直拍</a></div>
+            <div class="stage-card"><span class="tag">2024 · 肆意生长</span><h3>《看我72变》</h3><a href="https://www.bilibili.com/video/BV1Ay411q7xp" target="_blank" rel="noopener noreferrer" class="stage-btn">▶ 观看直拍</a></div>
+            <div class="stage-card"><span class="tag">2024 · 肆意生长</span><h3>《少年美》</h3><a href="https://www.bilibili.com/video/BV1cW421976C" target="_blank" rel="noopener noreferrer" class="stage-btn">▶ 观看直拍</a></div>
+            <div class="stage-card"><span class="tag">2024 · 新年COVER</span><h3>《逆光》</h3><a href="https://www.bilibili.com/video/BV1Tg4y1r7km" target="_blank" rel="noopener noreferrer" class="stage-btn">▶ 观看直拍</a></div>
+            <div class="stage-card"><span class="tag">2024 · 立夏</span><h3>《没有理由》</h3><a href="https://www.bilibili.com/video/BV1ig4y1G7vg" target="_blank" rel="noopener noreferrer" class="stage-btn">▶ 观看直拍</a></div>
+            <div class="stage-card"><span class="tag">2025 · 热爱</span><h3>《危险》</h3><a href="https://www.bilibili.com/video/BV1oMFge7Ehp" target="_blank" rel="noopener noreferrer" class="stage-btn">▶ 观看直拍</a></div>
+            <div class="stage-card"><span class="tag">2025 · 热爱</span><h3>《百年孤寂》</h3><a href="https://www.bilibili.com/video/BV15zFVe9Es4" target="_blank" rel="noopener noreferrer" class="stage-btn">▶ 观看直拍</a></div>
+            <div class="stage-card"><span class="tag">2025 · 热爱</span><h3>《迷途未返》</h3><a href="https://www.bilibili.com/video/BV1HU27BiE13" target="_blank" rel="noopener noreferrer" class="stage-btn">▶ 观看直拍</a></div>
+            <div class="stage-card"><span class="tag">2025 · 一颗好星星</span><h3>《艾蜜莉》</h3><a href="https://www.bilibili.com/video/BV1nQ27BeE6J" target="_blank" rel="noopener noreferrer" class="stage-btn">▶ 观看直拍</a></div>
+            <div class="stage-card"><span class="tag">2025 · 肆意少年</span><h3>《卡拉永远OK》</h3><a href="https://www.bilibili.com/video/BV1AAeqz1EMa" target="_blank" rel="noopener noreferrer" class="stage-btn">▶ 观看直拍</a></div>
+            <div class="stage-card"><span class="tag">2025 · 肆意少年</span><h3>《野蛮游戏》</h3><a href="https://www.bilibili.com/video/BV1p7eezBEgj" target="_blank" rel="noopener noreferrer" class="stage-btn">▶ 观看直拍</a></div>
+            <div class="stage-card"><span class="tag">2025 · 肆意少年 · 青岛</span><h3>《路灯下的小姑娘》</h3><a href="https://www.bilibili.com/video/BV1h5hdzuEQL" target="_blank" rel="noopener noreferrer" class="stage-btn">▶ 观看直拍</a></div>
+            <div class="stage-card"><span class="tag">2025 · 肆意少年</span><h3>《青苹果乐园》</h3><a href="https://www.bilibili.com/video/BV1WFeqzmEDn" target="_blank" rel="noopener noreferrer" class="stage-btn">▶ 观看直拍</a></div>
+            <div class="stage-card"><span class="tag">2026 · 荣耀</span><h3>《适合，不适合》</h3><a href="https://www.bilibili.com/video/BV152BZBDEsV" target="_blank" rel="noopener noreferrer" class="stage-btn">▶ 观看直拍</a></div>
+            <div class="stage-card"><span class="tag">2026 · 荣耀</span><h3>《我要飞》</h3><a href="https://www.bilibili.com/video/BV1pckwBUE8i" target="_blank" rel="noopener noreferrer" class="stage-btn">▶ 观看直拍</a></div>
+            <div class="stage-card"><span class="tag">2026 · 荣耀</span><h3>《超人诞生日记&少年美》</h3><a href="https://www.bilibili.com/video/BV1kJrPBnEnw" target="_blank" rel="noopener noreferrer" class="stage-btn">▶ 观看直拍</a></div>
+            <div class="stage-card"><span class="tag">2026 · 荣耀</span><h3>《一代》</h3><a href="https://www.bilibili.com/video/BV18PrPBhE7q" target="_blank" rel="noopener noreferrer" class="stage-btn">▶ 观看直拍</a></div>
+            <div class="stage-card"><span class="tag">2026 · 荣耀</span><h3>《大舌头》</h3><a href="https://www.bilibili.com/video/BV1hFrPBPE2W" target="_blank" rel="noopener noreferrer" class="stage-btn">▶ 观看直拍</a></div>
+            <div class="stage-card"><span class="tag">2026 · 荣耀</span><h3>《入局》</h3><a href="https://www.bilibili.com/video/BV1G4kPBzEdn" target="_blank" rel="noopener noreferrer" class="stage-btn">▶ 观看直拍</a></div>
+            <div class="stage-card"><span class="tag">2026 · 荣耀</span><h3>《Now You See Me》</h3><a href="https://www.bilibili.com/video/BV1A5zcBgEb6" target="_blank" rel="noopener noreferrer" class="stage-btn">▶ 观看直拍</a></div>
+            <div class="stage-card"><span class="tag">2026 · 荣耀</span><h3>《心动》</h3><a href="https://www.bilibili.com/video/BV1tYkwBoEwu" target="_blank" rel="noopener noreferrer" class="stage-btn">▶ 观看直拍</a></div>
+            <div class="stage-card"><span class="tag">2026 · 荣耀之战</span><h3>《第二类我》</h3><a href="https://www.bilibili.com/video/BV1CNFmzsEjH" target="_blank" rel="noopener noreferrer" class="stage-btn">▶ 观看直拍</a></div>
+            <div class="stage-card"><span class="tag">2026 · 荣耀之战</span><h3>《最佳菜鸟》</h3><a href="https://www.bilibili.com/video/BV1JWFJzBEEx" target="_blank" rel="noopener noreferrer" class="stage-btn">▶ 观看直拍</a></div>
+            <div class="stage-card"><span class="tag">2026 · 荣耀之战</span><h3>《极恶都市》</h3><a href="https://www.bilibili.com/video/BV1SUFyztEzF" target="_blank" rel="noopener noreferrer" class="stage-btn">▶ 观看直拍</a></div>
+            <div class="stage-card"><span class="tag">2026 · 荣耀之战</span><h3>《希区考克作品152》</h3><a href="https://www.bilibili.com/video/BV1vRFnzKE9Y" target="_blank" rel="noopener noreferrer" class="stage-btn">▶ 观看直拍</a></div>
+            <div class="stage-card"><span class="tag">2026 · 荣耀之战</span><h3>《闭嘴跳舞》</h3><a href="https://www.bilibili.com/video/BV1DPFyztE5m" target="_blank" rel="noopener noreferrer" class="stage-btn">▶ 观看直拍</a></div>
+            <div class="stage-card"><span class="tag">2026 · 个人单曲</span><h3>《全世界陪我出发》</h3><a href="https://www.bilibili.com/video/BV15eTQ64Emx" target="_blank" rel="noopener noreferrer" class="stage-btn">▶ 观看MV</a></div>
+        </div>
+    </section>
+</div>
+
+<!-- 物料考古 -->
+<div id="page-material" class="page">
+    <a class="back-home" onclick="switchPage('home')">← 返回首页</a>
+    <section>
+        <h2>物料考古</h2>
+        <div class="dynamic-grid">
+            <div class="dynamic-card"><h3>🎬 影视作品</h3><ul><li>《爱很美味》《亲爱的小孩》<br><small>腾讯视频 / 爱奇艺</small></li><li>《危险的关系》微短剧<br><small>时代峰峻官号 / 微博话题</small></li><li>《我们的少年时代2》（待播）<br><small>芒果TV</small></li><li>《我的船长老师》<br><small>院线电影，关注后续上线</small></li></ul></div>
+            <div class="dynamic-card"><h3>📺 综艺/团综</h3><ul><li>《星期五练习生》合集<br><small>B站官方</small></li><li>《宇宙闪烁请注意》（2026）<br><small>爱奇艺</small></li><li>《肆意少年》系列<br><small>B站</small></li><li>直拍/混剪合集<br><small>微博小四四产出汇总</small></li></ul></div>
+            <div class="dynamic-card"><h3>📝 粉丝考古</h3><p>图文考古：<br><small>微信公众号文章《小奇成长手册》</small></p><p style="margin-top:10px;"><small>更多物料请关注 @TF家族-左奇函 微博及各站子</small></p></div>
+        </div>
+    </section>
+</div>
+
+<!-- 动态追踪（已加入数量汇总） -->
+<div id="page-dynamics" class="page">
+    <a class="back-home" onclick="switchPage('home')">← 返回首页</a>
+    <section>
+        <h2>动态追踪</h2>
+        <div class="dynamic-grid">
+            <div class="dynamic-card">
+                <h3>🔵 微博动态 （8条）</h3>
+                <ul>
+                    <li><strong>7月14日</strong> 公司辟谣声明，出发澳门运动会</li>
+                    <li><strong>7月10日</strong> “送你们一根‘毛毛虫’吧”趣味自拍</li>
+                    <li><strong>7月8日</strong> 宣传新歌《全世界陪我出发》</li>
+                    <li><strong>7月7日</strong> 转发七七事变89周年纪念</li>
+                    <li><strong>7月6日</strong> 寻找新的出片地📸 探望朋友🐢</li>
+                    <li><strong>6月29日</strong> “虽然今天不是晴天 但是出来玩！”</li>
+                    <li><strong>5月20日</strong> “敲出你的心跳声🥁”</li>
+                    <li><strong>2月3日</strong> “这是函奇左”官宣博</li>
+                </ul>
+                <a class="vip-link-btn" href="https://weibo.com/u/3448351424" target="_blank" rel="noopener noreferrer">🔗 前往微博主页查看全部</a>
+            </div>
+            <div class="dynamic-card">
+                <h3>🟣 TF家族高会动态 （3条）</h3>
+                <p style="margin-bottom:10px; color:#555; font-size:14px;">以下为高级会员专属内容摘要（需开通高会才能完整查看）：</p>
+                <ul>
+                    <li><strong>7月9日</strong> “Hi!在干嘛呢？” 被粉丝“怼”后委屈巴巴，反差萌爆表</li>
+                    <li><strong>6月18日</strong> 语音祝福学考顺利，“你的消息我都有看到哦”</li>
+                    <li><strong>6月中旬</strong> 持续语音互动，晚安语音系列</li>
+                </ul>
+                <a class="vip-link-btn" href="https://www.tfent.cn/" target="_blank" rel="noopener noreferrer">🔹 进入TF家族高会官网</a>
+                <p style="margin-top:10px; font-size:13px; color:#999;">（高会链接仅供参考，请以官方最新入口为准）</p>
+            </div>
+            <div class="dynamic-card">
+                <h3>💬 泡泡互动记录 （3条）</h3>
+                <ul>
+                    <li><strong>6月初</strong> 回应“假装无视”梗，撒娇互动</li>
+                    <li><strong>5月20日</strong> “敲出你的心跳声🥁”练习室碎片</li>
+                    <li><strong>更早</strong> 学考加油语音，晚安语音长期更新</li>
+                </ul>
+                <p style="margin-top:12px; font-size:14px; color:#444;">
+                    📱 泡泡内容需在 <strong>TF家族APP</strong> 内订阅高会后使用。<br>
+                    下载方式：请前往应用商店搜索“TF家族”或访问官网。
+                </p>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- 数据中心（七项任务） -->
+<div id="page-data" class="page">
+    <a class="back-home" onclick="switchPage('home')">← 返回首页</a>
+    <section>
+        <h2>数据中心</h2>
+        <p style="text-align:center; color:#666; margin-bottom:20px;">每日必做七项：签到 & 送花，为左奇函累积热度！</p>
+        <div class="checkin-grid">
+            <div class="checkin-item"><div class="icon">📡</div><div class="name">寻艺签到</div><button onclick="window.open('https://www.xunyee.cn/','_blank')">去签到</button></div>
+            <div class="checkin-item"><div class="icon">📊</div><div class="name">艾漫签到</div><button onclick="alert('请打开艾漫数据APP')">去签到</button></div>
+            <div class="checkin-item"><div class="icon">🍳</div><div class="name">煮娱签到</div><button onclick="alert('请搜索“煮娱”小程序')">去签到</button></div>
+            <div class="checkin-item"><div class="icon">🌐</div><div class="name">超话签到</div><button onclick="window.open('https://weibo.com/p/100808b6e8f3c2b2c8c8c8c8c8c8c8c8c8c8','_blank')">去签到</button></div>
+            <div class="checkin-item"><div class="icon">💬</div><div class="name">百度贴吧签到</div><button onclick="alert('请搜索“左奇函吧”并签到')">去签到</button></div>
+            <div class="checkin-item"><div class="icon">🎵</div><div class="name">抖音趣追签到</div><button onclick="alert('请打开抖音搜索“趣追”')">去签到</button></div>
+            <div class="checkin-item" style="border:2px solid var(--accent);"><div class="icon">🌸</div><div class="name">百度寻艺送花</div><button onclick="alert('请打开百度App送花')">去送花</button></div>
+        </div>
+    </section>
+</div>
+
+<!-- 留言板（带点赞和删除） -->
+<div id="page-message" class="page">
+    <a class="back-home" onclick="switchPage('home')">← 返回首页</a>
+    <section>
+        <h2>粉丝留言</h2>
+        <textarea id="msgInput" placeholder="写下你想对奇函说的话..."></textarea>
+        <button class="submit-btn" onclick="addMessage()">💬 发布留言</button>
+        <div id="msgList"></div>
+    </section>
+</div>
+
+<footer>
+    <p>© 2025 左奇函应援站 | 深海之约 · 为爱发电</p>
+</footer>
+
+<script>
+    // ---------- 页面切换 ----------
+    function switchPage(pageId) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        const target = document.getElementById('page-' + pageId);
+        if (target) target.classList.add('active');
+        window.location.hash = pageId;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    window.addEventListener('hashchange', () => {
+        const hash = window.location.hash.slice(1) || 'home';
+        switchPage(hash);
+    });
+    (function() {
+        const initHash = window.location.hash.slice(1) || 'home';
+        switchPage(initHash);
+    })();
+
+    // ---------- 留言板功能（带点赞和删除） ----------
+    function addMessage() {
+        const input = document.getElementById('msgInput');
+        if (!input) return;
+        const text = input.value.trim();
+        if (!text) return;
+        const msgs = JSON.parse(localStorage.getItem('zuo_messages') || '[]');
+        msgs.unshift({ text: text, likes: 0 });
+        if (msgs.length > 100) msgs.pop();
+        localStorage.setItem('zuo_messages', JSON.stringify(msgs));
+        input.value = '';
+        loadMessages();
+    }
+
+    function likeMessage(index) {
+        const msgs = JSON.parse(localStorage.getItem('zuo_messages') || '[]');
+        if (index >= 0 && index < msgs.length) {
+            msgs[index].likes = (msgs[index].likes || 0) + 1;
+            localStorage.setItem('zuo_messages', JSON.stringify(msgs));
+            loadMessages();
+        }
+    }
+
+    function deleteMessage(index) {
+        const msgs = JSON.parse(localStorage.getItem('zuo_messages') || '[]');
+        if (index >= 0 && index < msgs.length) {
+            if (confirm('确定要删除这条留言吗？')) {
+                msgs.splice(index, 1);
+                localStorage.setItem('zuo_messages', JSON.stringify(msgs));
+                loadMessages();
+            }
+        }
+    }
+
+    function loadMessages() {
+        const msgs = JSON.parse(localStorage.getItem('zuo_messages') || '[]');
+        const container = document.getElementById('msgList');
+        if (!container) return;
+        container.innerHTML = '';
+        msgs.forEach((msg, i) => {
+            const div = document.createElement('div');
+            div.style.cssText = 'background: #e3f2fd; padding: 12px 20px; border-radius: 16px; margin: 8px 0;';
+
+            const content = document.createElement('p');
+            content.textContent = '💙 粉丝：' + msg.text;
+            content.style.marginBottom = '10px';
+
+            const actions = document.createElement('div');
+            actions.style.cssText = 'display: flex; align-items: center; gap: 15px; font-size: 14px;';
+
+            const likeBtn = document.createElement('button');
+            likeBtn.textContent = '👍 ' + (msg.likes || 0);
+            likeBtn.style.cssText = 'background: #42a5f5; color: white; border: none; padding: 4px 14px; border-radius: 20px; cursor: pointer; font-weight: bold;';
+            likeBtn.onclick = () => likeMessage(i);
+
+            const delBtn = document.createElement('button');
+            delBtn.textContent = '🗑️ 删除';
+            delBtn.style.cssText = 'background: #ff5252; color: white; border: none; padding: 4px 14px; border-radius: 20px; cursor: pointer;';
+            delBtn.onclick = () => deleteMessage(i);
+
+            actions.appendChild(likeBtn);
+            actions.appendChild(delBtn);
+            div.appendChild(content);
+            div.appendChild(actions);
+            container.appendChild(div);
+        });
+    }
+
+    window.addEventListener('DOMContentLoaded', loadMessages);
+</script>
+</body>
+</html>
